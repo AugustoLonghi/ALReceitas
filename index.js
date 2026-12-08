@@ -4,7 +4,7 @@ const opcoesTipo = {
         { val: "napolitana", texto: "Napolitana" },
         { val: "brasileira", texto: "Brasileira" },
         { val: "pan", texto: "Pan" },
-		{ val: "esfirra", texto: "Esfirra Massa Podre" }
+		{ val: "esfirra", texto: "Esfirra" }
     ],
     molho: [
         { val: "sugo", texto: "Sugo (Clássico)" },
@@ -58,7 +58,7 @@ const database = {
             ferm: 0.02,  // 1g / 50g
             sal: 0.02,   // 1g / 50g
             acucar: 0.08,// 4g / 50g
-            gord: 0.09,  // 4.5g / 50g
+            gord: 0.08,  // 4.5g / 50g
             queijo: 0.80,// 40g / 50g
             nota: "Rendimento: 10 unidades com a receita base. Fermento biológico seco.",
             preparo: `1. Dissolva o fermento e açúcar no leite/água morna.<br>
