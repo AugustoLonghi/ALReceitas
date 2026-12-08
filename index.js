@@ -4,6 +4,7 @@ const opcoesTipo = {
         { val: "napolitana", texto: "Napolitana" },
         { val: "brasileira", texto: "Brasileira" },
         { val: "pan", texto: "Pan" },
+		{ val: "esfirra", texto: "Esfirra Massa Podre" }
     ],
     molho: [
         { val: "sugo", texto: "Sugo (Clássico)" },
@@ -50,6 +51,22 @@ const database = {
 				      5. Unte a forma com azeite e coloque a massa nela, deixe descansando por mais 1h30.<br>
 				      6. Passe molho na massa, um fio de azeite na borda e coloque para pré-assar em um forno pré aquecido (30 min) em 300º por 20 min.<br>
 				      7. Coloque mais molho, monte a pizza e volte ao forno.`},
+		 esfirra: { 
+            baseF25: 50, // Isso representa 1 unidade agora
+            agua: 0.30,  // 15ml / 50g
+            leite: 0.30, // 15ml / 50g
+            ferm: 0.02,  // 1g / 50g
+            sal: 0.02,   // 1g / 50g
+            acucar: 0.08,// 4g / 50g
+            gord: 0.09,  // 4.5g / 50g
+            queijo: 0.80,// 40g / 50g
+            nota: "Rendimento: 10 unidades com a receita base. Fermento biológico seco.",
+            preparo: `1. Dissolva o fermento e açúcar no leite/água morna.<br>
+                      2. Misture a farinha e o sal. Adicione o líquido e a margarina.<br>
+                      3. Sove bem até obter uma massa macia e homogênea.<br>
+                      4. Corte em 10 pedaços iguais, recheie e feche no formato desejado.<br>
+                      5. Deixe descansar por 20 minutos antes de assar em forno pré-aquecido (200°C).`
+        },
 
     },
     molho: {
@@ -163,8 +180,9 @@ function exibir(itens, nota, preparo) {
     itens.forEach(i => {
         if (i.v >= 0.1) {
             const li = document.createElement('li');
-            const valorArredondado = Math.round(i.v);
-            li.innerHTML = `${i.n} - <span>${valorArredondado}${i.u}</span>`;
+            // Usa Math.round para inteiros, ou 1 casa decimal se for muito pequeno
+            const valorFinal = i.v >= 1 ? Math.round(i.v) : i.v.toFixed(1);
+            li.innerHTML = `${i.n} - <span>${valorFinal}${i.u}</span>`;
             ul.appendChild(li);
         }
     });
