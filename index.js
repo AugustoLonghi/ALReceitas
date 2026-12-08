@@ -58,7 +58,7 @@ const database = {
             ferm: 0.02,  // 1g / 50g
             sal: 0.02,   // 1g / 50g
             acucar: 0.08,// 4g / 50g
-            gord: 0.08,  // 4.5g / 50g
+            gord: 0.09,  // 4.5g / 50g
             queijo: 0.80,// 40g / 50g
             nota: "Rendimento: 10 unidades com a receita base. Fermento biológico seco.",
             preparo: `1. Dissolva o fermento e açúcar no leite/água morna.<br>
@@ -113,30 +113,38 @@ function atualizarTipos() {
     });
 }
 
-function calcular() {
-    const categoria = document.getElementById('receita').value;
-    const tipo = document.getElementById('tipo').value;
-    const tamanho = parseInt(document.getElementById('tamanho').value);
-    const quantidade = parseInt(document.getElementById('quantidade').value);
-    const fator = (tamanho === 35) ? 2 : 1;
+function calcularPizza(tipo, fator, qtd) {
+    const r = database.pizza[tipo];
+    const fTotal = r.baseF25 * fator * qtd;
 
-    let ingredientes = [];
-    let nota = "";
-    let preparo = "";
+    // 1. Estrutura base de ingredientes
+    let lista = [
+        { n: "Farinha", v: fTotal, u: "g" },
+        { n: "Água", v: fTotal * r.agua, u: "ml" }
+    ];
 
-    if (categoria === "pizza") {
-        const r = database.pizza[tipo];
-        const fTotal = r.baseF25 * fator * quantidade;
-        nota = r.nota; preparo = r.preparo;
-        ingredientes = [
-            { n: "Farinha", v: fTotal, u: "g" },
-            { n: "Água", v: fTotal * r.agua, u: "ml" },
-            { n: "Fermento", v: fTotal * r.ferm, u: "g" },
-            { n: "Sal", v: fTotal * r.sal, u: "g" },
-            { n: "Açúcar", v: fTotal * r.acucar, u: "g" },
-            { n: "Azeite/Gordura", v: fTotal * r.gord, u: "g/ml" },
-			{ n: "Queijo", v: fTotal * r.queijo, u: "g/ml" }
-        ];
+    // 2. Adiciona o Leite SE ele existir na receita (caso da Esfirra)
+    if (r.leite) {
+        lista.push({ n: "Leite", v: fTotal * r.leite, u: "ml" });
+    }
+
+    // 3. Continua com o resto dos ingredientes
+    lista.push({ n: "Fermento", v: fTotal * r.ferm, u: "g" });
+    lista.push({ n: "Sal", v: fTotal * r.sal, u: "g" });
+    
+    // Adiciona Açúcar/Gordura/Queijo se tiverem valor maior que 0
+    if (r.acucar && r.acucar > 0) {
+        lista.push({ n: "Açúcar", v: fTotal * r.acucar, u: "g" });
+    }
+    if (r.gord && r.gord > 0) {
+        lista.push({ n: "Azeite/Margarina", v: fTotal * r.gord, u: "g" });
+    }
+    if (r.queijo && r.queijo > 0) {
+        lista.push({ n: "Queijo", v: fTotal * r.queijo, u: "g" });
+    }
+
+    exibir(lista, r.nota, r.preparo);
+}
     } else if (categoria === "molho") {
         const r = database.molho[tipo];
         const mTotal = r.baseM25 * fator * quantidade;
