@@ -144,38 +144,6 @@ function calcularPizza(tipo, fator, qtd) {
     }
 
     exibir(lista, r.nota, r.preparo);
-}];
-    } else if (categoria === "molho") {
-        const r = database.molho[tipo];
-        const mTotal = r.baseM25 * fator * quantidade;
-        nota = r.nota; preparo = r.preparo;
-        ingredientes = [
-            { n: "Tomate Pelati", v: mTotal * (r.tomate || 0), u: "g" },
-            { n: "Extrato de Tomate", v: mTotal * (r.extrato || 0), u: "g" },
-            { n: "Água", v: mTotal * (r.agua || 0), u: "ml" },
-            { n: "Alho", v: mTotal * (r.alho || 0), u: "g" },
-            { n: "Sal", v: mTotal * (r.sal || 0), u: "g" },
-            { n: "Açúcar", v: mTotal * (r.acucar || 0), u: "g" },
-            { n: "Azeite", v: mTotal * (r.azeite || 0), u: "ml" },
-            { n: "Especiarias", v: mTotal * (r.especiarias || 0), u: "g" }
-        ];
-    } else {
-        // LÓGICA PARA COBERTURA
-        const r = database.cobertura[tipo];
-        nota = r.nota; preparo = r.preparo;
-        // Mapeia os campos dinâmicos do objeto de cobertura
-        Object.keys(r).forEach(key => {
-            if (key !== 'nota' && key !== 'preparo') {
-                ingredientes.push({
-                    n: key.replace("_", " ").toUpperCase(), 
-                    v: r[key] * fator * quantidade, 
-                    u: (key === "manjericao" || key === "azeitona") ? " un/folhas" : "g"
-                });
-            }
-        });
-    }
-
-    exibir(ingredientes, nota, preparo);
 }
 
 function exibir(itens, nota, preparo) {
