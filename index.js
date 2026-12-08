@@ -144,7 +144,7 @@ function calcularPizza(tipo, fator, qtd) {
     }
 
     exibir(lista, r.nota, r.preparo);
-}
+}];
     } else if (categoria === "molho") {
         const r = database.molho[tipo];
         const mTotal = r.baseM25 * fator * quantidade;
